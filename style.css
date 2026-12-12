@@ -1,31 +1,43 @@
 /* ==========================================================================
-   WeatherNow — Design System & CSS Foundation (Week 1, Phase 1)
+   WeatherNow — Complete Dashboard Stylesheet (Week 1, Phase 3)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Design Tokens
    ========================================================================== */
 
 :root {
-  /* Colour Palette */
+  /* Colours */
   --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
   --color-primary-dark: #1D4ED8;
   --color-bg: #F1F5F9;
   --color-surface: #FFFFFF;
   --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
-  --color-text-inverse: #FFFFFF;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
   --color-border: #E2E8F0;
   --color-current-card: #1E40AF;
+  --color-current-text: #FFFFFF;
+  --color-current-subtext: #DBEAFE;
+  --color-badge-bg: #DBEAFE;
+  --color-badge-border: #BFDBFE;
+  --color-icon-bg: #EFF6FF;
 
   /* Typography — Lightweight System Font Stack */
   --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
   /* Font Sizes */
-  --font-size-xs: 0.75rem;     /* 12px */
-  --font-size-sm: 0.875rem;    /* 14px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-lg: 1.125rem;    /* 18px */
-  --font-size-xl: 1.25rem;     /* 20px */
-  --font-size-2xl: 1.5rem;     /* 24px */
-  --font-size-3xl: 2.25rem;    /* 36px */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.25rem;      /* 20px */
+  --font-size-2xl: 1.5rem;      /* 24px */
+  --font-size-brand: clamp(1.5rem, 2.5vw, 1.75rem);     /* 24–28px */
+  --font-size-city: clamp(1.5rem, 3vw, 2rem);           /* 24–32px */
+  --font-size-temp: clamp(3.5rem, 6vw, 4.25rem);        /* 56–68px */
 
   /* Font Weights */
   --font-weight-regular: 400;
@@ -34,45 +46,42 @@
   --font-weight-bold: 700;
 
   /* Line Heights */
-  --line-height-tight: 1.25;
+  --line-height-tight: 1.2;
   --line-height-base: 1.5;
 
-  /* Spacing Scale */
+  /* Spacing System */
   --space-1: 0.25rem;   /* 4px */
   --space-2: 0.5rem;    /* 8px */
   --space-3: 0.75rem;   /* 12px */
   --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
   --space-6: 1.5rem;    /* 24px */
   --space-8: 2rem;      /* 32px */
-  --space-10: 2.5rem;   /* 40px */
   --space-12: 3rem;     /* 48px */
 
   /* Border Radius */
-  --radius-sm: 0.375rem;  /* 6px */
-  --radius-md: 0.5rem;    /* 8px */
-  --radius-lg: 0.75rem;   /* 12px */
-  --radius-xl: 1rem;      /* 16px */
-  --radius-full: 9999px;
+  --radius-sm: 0.5rem;    /* 8px — small controls */
+  --radius-md: 0.75rem;   /* 12px — standard cards */
+  --radius-lg: 1.25rem;   /* 20px — main weather card */
+  --radius-pill: 9999px;
 
-  /* Box Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08),
-    0 2px 4px -2px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1),
-    0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 20px -4px rgba(30, 64, 175, 0.22),
+    0 4px 8px -2px rgba(15, 23, 42, 0.08);
 
   /* Layout */
-  --content-max-width: 64rem; /* 1024px */
+  --content-max-width: 70rem; /* 1120px */
 
-  /* Accessible Focus Indicators */
+  /* Transitions & Focus */
+  --transition-fast: 180ms ease;
   --focus-ring-color: #2563EB;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 }
 
 /* ==========================================================================
-   Basic CSS Reset & Box-Sizing
+   2. Global Reset
    ========================================================================== */
 
 *,
@@ -119,13 +128,14 @@ input {
 }
 
 /* ==========================================================================
-   Base Document Styles
+   3. Base Typography
    ========================================================================== */
 
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
@@ -138,17 +148,15 @@ main {
   flex: 1 0 auto;
 }
 
-/* ==========================================================================
-   Accessible Focus Indicators
-   ========================================================================== */
-
-:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
+.section-heading {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
 }
 
 /* ==========================================================================
-   Layout Container
+   4. Main Container
    ========================================================================== */
 
 .container {
@@ -158,21 +166,28 @@ main {
   padding-inline: var(--space-4);
 }
 
-@media (min-width: 640px) {
-  .container {
-    padding-inline: var(--space-6);
-  }
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
 }
 
 /* ==========================================================================
-   Minimal Structural Layout (Week 1, Phase 2)
-   Full visual design, card styling, and polish are reserved for Phase 3.
+   5. Application Header
    ========================================================================== */
 
 .site-header {
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
   background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding-block: var(--space-4);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .brand {
@@ -181,44 +196,439 @@ main {
   gap: var(--space-3);
 }
 
-.dashboard-main {
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-icon-bg);
+  border: 1px solid var(--color-badge-border);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.brand-text {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding-block: var(--space-6);
+}
+
+.brand-name {
+  font-size: var(--font-size-brand);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.brand-subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   6. Search Form
+   ========================================================================== */
+
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.city-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .search-controls {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-button {
+  min-height: 2.875rem;
+  padding: var(--space-2) var(--space-6);
+  background-color: var(--color-primary);
+  color: var(--color-current-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.search-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   7. Current-Weather Card
+   ========================================================================== */
+
+.current-weather {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.current-weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block: var(--space-2);
 }
+
+.sample-indicator {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-current-card);
+}
+
+.current-weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%);
+  color: var(--color-current-text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.current-weather-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.city-name {
+  font-size: var(--font-size-city);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.country-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-current-subtext);
+}
+
+.current-condition-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.weather-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.current-temp {
+  font-size: var(--font-size-temp);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.weather-condition {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-current-subtext);
+}
+
+/* ==========================================================================
+   8. Weather Metrics
+   ========================================================================== */
 
 .weather-details {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-top: var(--space-4);
+}
+
+.weather-metric {
+  flex: 1 1 13rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.metric-icon {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.metric-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-current-subtext);
+}
+
+.metric-value {
+  margin-left: auto;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-current-text);
+}
+
+/* ==========================================================================
+   9. Forecast Section
+   ========================================================================== */
+
+.forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .forecast-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-3);
 }
+
+/* ==========================================================================
+   10. Forecast Cards
+   ========================================================================== */
 
 .forecast-card {
-  flex: 1 1 8rem;
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
+  flex: 1 1 calc(50% - var(--space-3));
+  min-width: 8.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
-.site-footer {
-  padding-block: var(--space-4);
+.forecast-day {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.forecast-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-block: var(--space-1);
+}
+
+.forecast-condition {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.forecast-temperatures {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
+}
+
+.temp-max {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.temp-min {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.temp-label {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   11. Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-6);
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+}
+
+.footer-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   12. Interaction States
+   ========================================================================== */
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+}
+
+.search-button:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.search-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.search-button:disabled {
+  background-color: var(--color-text-muted);
+  color: var(--color-current-text);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   13. Basic Media Queries
+   ========================================================================== */
+
+@media (min-width: 560px) {
+  .search-controls {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .search-input {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .city-search-form {
+    padding: var(--space-6);
+  }
+
+  .current-weather-card {
+    padding: var(--space-8);
+  }
+
+  .forecast-card {
+    flex: 1 1 9.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .current-weather-header {
+    align-items: center;
+  }
+
+  .forecast-list {
+    flex-wrap: nowrap;
+  }
+
+  .forecast-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .site-footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   14. Reduced-Motion Preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
 }

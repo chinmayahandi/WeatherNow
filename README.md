@@ -29,7 +29,7 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
 
 ## Features Status
 
-### Completed (Week 1 — Phase 1 & Phase 2)
+### Completed (Week 1 — Phase 1, Phase 2 & Phase 3)
 
 - **Phase 1:**
   - Project folder structure and repository initialization
@@ -44,10 +44,15 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
   - Current-weather card with static sample data for Bengaluru, India (26°C, Partly Cloudy, Humidity 65%, Wind Speed 12 km/h)
   - Seven reusable forecast cards (`forecast-card`) covering Monday–Sunday sample forecasts
   - Minimal footer crediting Chinmaya Handi and indicating sample data display
+- **Phase 3:**
+  - Complete 14-section CSS3 & Flexbox styling in `style.css`
+  - Prominent deep-blue current-weather card (`#1E40AF` to `#1D4ED8`), balanced weather metric tiles, and 7-card Flexbox forecast row
+  - Accessible input/button interaction states, disabled search button clarity, and `prefers-reduced-motion` support
+  - Basic responsive breakpoints for mobile (`375px`), tablet (`768px`), laptop (`1024px`), and desktop (`1440px`)
 
 ### Planned (Upcoming Phases & Future Weeks)
 
-- **Week 1 — Phase 3:** Full CSS3 & Flexbox responsive styling, card appearance, shadows, and visual polish for all dashboard components
+- **Week 1 — Phase 4:** Complete responsive design refinement and detailed accessibility testing
 - **Week 2+:**
   - Interactive city search functionality
   - Geocoding and live weather data via Open-Meteo API
@@ -79,5 +84,5 @@ No build tools, package managers, or backend servers are required.
 
 ## Current Development Status
 
-**Milestone:** Week 1 — Phase 2 (Complete Semantic HTML Dashboard Development) — **Completed**  
-**Next Phase:** Week 1 — Phase 3 (Complete Professional CSS Styling and Dashboard Design)
+**Milestone:** Week 1 — Phase 3 (Complete Professional CSS Styling and Dashboard Design) — **Completed**  
+**Next Phase:** Week 1 — Phase 4 (Complete Responsive Design and Accessibility Improvements)
