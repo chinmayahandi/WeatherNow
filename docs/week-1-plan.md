@@ -80,8 +80,10 @@ Initialize a lightweight, maintainable, and accessible static weather dashboard 
 - **Phase 4 — Responsive Design and Accessibility (Completed):**
   - Audited and refined responsive breakpoints (`1024px`, `768px`, `480px`, `360px` / `359px`), flex wrapping, and `overflow-wrap: break-word` for 200% zoom and mobile landscape support without altering the desktop layout.
   - Improved WCAG AA contrast on `.weather-metric` (`rgba(15, 23, 42, 0.18)`) and `.search-button:disabled` (`#64748B` without opacity reduction).
-- **Phase 5 — Complete Testing, Quality Assurance and Bug Fixing (Next):**
-  - Execute final end-to-end browser, responsive, keyboard, and documentation QA checks and capture verification screenshots.
+- **Phase 5 — Complete Testing, Quality Assurance and Bug Fixing (Completed):**
+  - Executed automated HTML, CSS, JS placeholder, asset size, and WCAG 2.1 contrast QA checks with zero new defects found; documented full QA results and pending live-browser checks in `docs/week-1-qa-report.md`.
+- **Phase 6 — GitHub Repository, Professional Documentation and Submission Preparation (Next):**
+  - Finalize documentation, capture live-browser screenshots, and prepare the Week 1 submission package.
 
 ## 5. Acceptance Criteria
 

@@ -29,7 +29,7 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
 
 ## Features Status
 
-### Completed (Week 1 — Phase 1 to Phase 4)
+### Completed (Week 1 — Phase 1 to Phase 5)
 
 - **Phase 1:**
   - Project folder structure and repository initialization
@@ -53,10 +53,13 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
   - Refined mobile and tablet responsive breakpoints (`1024px`, `768px`, `480px`, `360px` / `359px`) without modifying the desktop UI
   - Eliminated `overflow-x: hidden` in favor of proper flex shrinking (`min-width: 0`) and word-wrapping (`overflow-wrap: break-word`)
   - Verified and improved WCAG AA colour contrast across all text, disabled controls, and metric tiles
+- **Phase 5:**
+  - Completed automated HTML, CSS, JS placeholder, asset size, and WCAG contrast QA checks
+  - Documented all test results, intentional Week 1 limitations, and pending live-browser checks in `docs/week-1-qa-report.md`
 
 ### Planned (Upcoming Phases & Future Weeks)
 
-- **Week 1 — Phase 5:** Complete testing, quality assurance, and bug fixing
+- **Week 1 — Phase 6:** GitHub repository polish, final documentation, screenshots, and internship submission preparation
 - **Week 2+:**
   - Interactive city search functionality
   - Geocoding and live weather data via Open-Meteo API
@@ -88,5 +91,5 @@ No build tools, package managers, or backend servers are required.
 
 ## Current Development Status
 
-**Milestone:** Week 1 — Phase 4 (Responsive Design and Accessibility) — **Completed**  
-**Next Phase:** Week 1 — Phase 5 (Complete Testing, Quality Assurance and Bug Fixing)
+**Milestone:** Week 1 — Phase 5 (Complete Testing, Quality Assurance and Bug Fixing) — **Completed (Static & Automated QA; live browser checks pending)**  
+**Next Phase:** Week 1 — Phase 6 (GitHub Repository, Professional Documentation and Submission Preparation)
