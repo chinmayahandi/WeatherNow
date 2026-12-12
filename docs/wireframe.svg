@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 820" width="960" height="820" role="img" aria-labelledby="wireframe-title wireframe-desc">
+  <title id="wireframe-title">WeatherNow Dashboard Wireframe</title>
+  <desc id="wireframe-desc">Low-fidelity UI wireframe showing the WeatherNow header, city search form, current-weather card, seven-day forecast grid, and footer.</desc>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="820" fill="#F1F5F9" />
+
+  <!-- Outer Frame -->
+  <rect x="24" y="20" width="912" height="780" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- Wireframe Title Banner -->
+  <text x="48" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#64748B">
+    WEATHERNOW — UI WIREFRAME (WEEK 1 DESIGN PLAN)
+  </text>
+
+  <!-- 1. HEADER -->
+  <g id="wireframe-header">
+    <rect x="48" y="72" width="864" height="68" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <circle cx="84" cy="106" r="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+    <text x="110" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0F172A">
+      WeatherNow
+    </text>
+    <text x="888" y="110" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+      1. Application Header (Minimal Branding)
+    </text>
+  </g>
+
+  <!-- 2. CITY SEARCH FORM -->
+  <g id="wireframe-search">
+    <rect x="48" y="160" width="864" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+    <text x="72" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0F172A">
+      Search City (Visible Label)
+    </text>
+    <text x="888" y="186" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+      2. City Search Form (Static in Week 1)
+    </text>
+    <!-- Input Box -->
+    <rect x="72" y="198" width="676" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="88" y="223" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#64748B">
+      Enter city name (e.g., Bengaluru, London, Tokyo)...
+    </text>
+    <!-- Search Button -->
+    <rect x="764" y="198" width="124" height="40" rx="8" fill="#2563EB" />
+    <text x="826" y="223" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">
+      Search
+    </text>
+  </g>
+
+  <!-- 3. CURRENT WEATHER CARD -->
+  <g id="wireframe-current-weather">
+    <rect x="48" y="276" width="864" height="200" rx="14" fill="#1E40AF" />
+    <!-- Sample Data Badge -->
+    <rect x="72" y="298" width="142" height="24" rx="12" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1" />
+    <text x="143" y="314" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">
+      SAMPLE DATA
+    </text>
+    <text x="888" y="314" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#DBEAFE">
+      3. Current-Weather Card
+    </text>
+
+    <!-- Location & Condition -->
+    <text x="72" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">
+      City Name, Country
+    </text>
+    <text x="72" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#DBEAFE">
+      Weather Condition (e.g., Partly Cloudy)
+    </text>
+
+    <!-- Metrics Row -->
+    <rect x="72" y="414" width="150" height="42" rx="8" fill="#1D4ED8" />
+    <text x="86" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#FFFFFF">
+      Humidity: 62%
+    </text>
+    <rect x="236" y="414" width="170" height="42" rx="8" fill="#1D4ED8" />
+    <text x="250" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#FFFFFF">
+      Wind Speed: 14 km/h
+    </text>
+
+    <!-- Temperature & Icon -->
+    <circle cx="712" cy="384" r="32" fill="#DBEAFE" fill-opacity="0.2" stroke="#93C5FD" stroke-width="2" />
+    <text x="712" y="389" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">
+      ICON
+    </text>
+    <text x="884" y="402" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">
+      26°C
+    </text>
+  </g>
+
+  <!-- 4. SEVEN-DAY FORECAST SECTION -->
+  <g id="wireframe-forecast">
+    <text x="48" y="514" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">
+      7-Day Forecast
+    </text>
+    <text x="912" y="514" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+      4. Seven Reusable Forecast Cards (Flexbox Row / Wrap)
+    </text>
+
+    <!-- 7 Forecast Cards: total width 864, 7 cards * 112px + 6 gaps * 13.3px ≈ 864 -->
+    <!-- Card 1 -->
+    <g transform="translate(48, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Mon</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">28°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">19°</text>
+    </g>
+    <!-- Card 2 -->
+    <g transform="translate(173, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Tue</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">27°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">18°</text>
+    </g>
+    <!-- Card 3 -->
+    <g transform="translate(298, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Wed</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">25°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">17°</text>
+    </g>
+    <!-- Card 4 -->
+    <g transform="translate(424, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Thu</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">24°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">17°</text>
+    </g>
+    <!-- Card 5 -->
+    <g transform="translate(549, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Fri</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">26°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">18°</text>
+    </g>
+    <!-- Card 6 -->
+    <g transform="translate(674, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Sat</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">29°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">20°</text>
+    </g>
+    <!-- Card 7 -->
+    <g transform="translate(800, 532)">
+      <rect width="112" height="164" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="56" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Sun</text>
+      <circle cx="56" cy="76" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="56" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#2563EB">ICON</text>
+      <text x="56" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">28°</text>
+      <text x="56" y="146" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748B">19°</text>
+    </g>
+  </g>
+
+  <!-- 5. FOOTER -->
+  <g id="wireframe-footer">
+    <rect x="48" y="720" width="864" height="56" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+    <text x="72" y="753" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0F172A">
+      WeatherNow — Developed by Chinmaya Handi
+    </text>
+    <text x="888" y="753" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+      5. Minimal Footer
+    </text>
+  </g>
+</svg>
