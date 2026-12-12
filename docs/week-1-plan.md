@@ -77,8 +77,11 @@ Initialize a lightweight, maintainable, and accessible static weather dashboard 
 - **Phase 3 — CSS3 & Flexbox Layout Styling and Design Polish (Completed):**
   - Styled all dashboard sections in `style.css` using the expanded design tokens and Flexbox across 14 organized CSS sections.
   - Added interaction states, disabled button treatment, basic responsive breakpoints, and `prefers-reduced-motion` support.
-- **Phase 4 — Complete Responsive Design and Accessibility Improvements (Next):**
-  - Finalize responsive edge cases, verify contrast and keyboard navigation across viewports, and capture verification screenshots.
+- **Phase 4 — Responsive Design and Accessibility (Completed):**
+  - Audited and refined responsive breakpoints (`1024px`, `768px`, `480px`, `360px` / `359px`), flex wrapping, and `overflow-wrap: break-word` for 200% zoom and mobile landscape support without altering the desktop layout.
+  - Improved WCAG AA contrast on `.weather-metric` (`rgba(15, 23, 42, 0.18)`) and `.search-button:disabled` (`#64748B` without opacity reduction).
+- **Phase 5 — Complete Testing, Quality Assurance and Bug Fixing (Next):**
+  - Execute final end-to-end browser, responsive, keyboard, and documentation QA checks and capture verification screenshots.
 
 ## 5. Acceptance Criteria
 

@@ -29,7 +29,7 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
 
 ## Features Status
 
-### Completed (Week 1 — Phase 1, Phase 2 & Phase 3)
+### Completed (Week 1 — Phase 1 to Phase 4)
 
 - **Phase 1:**
   - Project folder structure and repository initialization
@@ -48,11 +48,15 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
   - Complete 14-section CSS3 & Flexbox styling in `style.css`
   - Prominent deep-blue current-weather card (`#1E40AF` to `#1D4ED8`), balanced weather metric tiles, and 7-card Flexbox forecast row
   - Accessible input/button interaction states, disabled search button clarity, and `prefers-reduced-motion` support
-  - Basic responsive breakpoints for mobile (`375px`), tablet (`768px`), laptop (`1024px`), and desktop (`1440px`)
+  - Basic responsive breakpoints for mobile, tablet, laptop, and desktop
+- **Phase 4:**
+  - Refined mobile and tablet responsive breakpoints (`1024px`, `768px`, `480px`, `360px` / `359px`) without modifying the desktop UI
+  - Eliminated `overflow-x: hidden` in favor of proper flex shrinking (`min-width: 0`) and word-wrapping (`overflow-wrap: break-word`)
+  - Verified and improved WCAG AA colour contrast across all text, disabled controls, and metric tiles
 
 ### Planned (Upcoming Phases & Future Weeks)
 
-- **Week 1 — Phase 4:** Complete responsive design refinement and detailed accessibility testing
+- **Week 1 — Phase 5:** Complete testing, quality assurance, and bug fixing
 - **Week 2+:**
   - Interactive city search functionality
   - Geocoding and live weather data via Open-Meteo API
@@ -84,5 +88,5 @@ No build tools, package managers, or backend servers are required.
 
 ## Current Development Status
 
-**Milestone:** Week 1 — Phase 3 (Complete Professional CSS Styling and Dashboard Design) — **Completed**  
-**Next Phase:** Week 1 — Phase 4 (Complete Responsive Design and Accessibility Improvements)
+**Milestone:** Week 1 — Phase 4 (Responsive Design and Accessibility) — **Completed**  
+**Next Phase:** Week 1 — Phase 5 (Complete Testing, Quality Assurance and Bug Fixing)
