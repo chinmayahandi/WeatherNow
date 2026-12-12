@@ -29,19 +29,25 @@ Build a clean, accessible, and maintainable weather dashboard incrementally acro
 
 ## Features Status
 
-### Completed (Week 1 — Phase 1)
+### Completed (Week 1 — Phase 1 & Phase 2)
 
-- Project folder structure and repository initialization
-- CSS design system tokens (colours, typography, spacing, radii, shadows, focus indicators)
-- Basic CSS reset, accessible `:focus-visible` styles, and `.container` layout helper
-- Minimal accessible HTML5 document skeleton (`index.html`)
-- Deferred JavaScript placeholder (`script.js`)
-- UI wireframe (`docs/wireframe.svg`) and Week 1 planning document (`docs/week-1-plan.md`)
+- **Phase 1:**
+  - Project folder structure and repository initialization
+  - CSS design system tokens (colours, typography, spacing, radii, shadows, focus indicators)
+  - Basic CSS reset, accessible `:focus-visible` styles, and `.container` layout helper
+  - Deferred JavaScript placeholder (`script.js`)
+  - UI wireframe (`docs/wireframe.svg`) and Week 1 planning document (`docs/week-1-plan.md`)
+- **Phase 2:**
+  - Complete semantic HTML5 dashboard layout in `index.html`
+  - Minimal application header (`WeatherNow` branding and `City Weather Dashboard` subtitle)
+  - Accessible static city search form (`city-search-form`, `city-input`, `search-button`) with clear preview notice
+  - Current-weather card with static sample data for Bengaluru, India (26°C, Partly Cloudy, Humidity 65%, Wind Speed 12 km/h)
+  - Seven reusable forecast cards (`forecast-card`) covering Monday–Sunday sample forecasts
+  - Minimal footer crediting Chinmaya Handi and indicating sample data display
 
 ### Planned (Upcoming Phases & Future Weeks)
 
-- **Week 1 — Phase 2:** Complete semantic HTML dashboard structure (header, static search form, sample current-weather card, 7 reusable forecast cards, and footer)
-- **Week 1 — Phase 3:** Full CSS3 & Flexbox responsive styling for all dashboard components
+- **Week 1 — Phase 3:** Full CSS3 & Flexbox responsive styling, card appearance, shadows, and visual polish for all dashboard components
 - **Week 2+:**
   - Interactive city search functionality
   - Geocoding and live weather data via Open-Meteo API
@@ -73,5 +79,5 @@ No build tools, package managers, or backend servers are required.
 
 ## Current Development Status
 
-**Milestone:** Week 1 — Phase 1 (Project Initialization and UI Design Planning) — **Completed**  
-**Next Phase:** Week 1 — Phase 2 (Complete Semantic HTML Dashboard Development)
+**Milestone:** Week 1 — Phase 2 (Complete Semantic HTML Dashboard Development) — **Completed**  
+**Next Phase:** Week 1 — Phase 3 (Complete Professional CSS Styling and Dashboard Design)

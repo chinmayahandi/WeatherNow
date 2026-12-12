@@ -13,18 +13,166 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <h1>WeatherNow</h1>
+    <div class="container site-header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⛅</span>
+        <div class="brand-text">
+          <h1 class="brand-name">WeatherNow</h1>
+          <p class="brand-subtitle">City Weather Dashboard</p>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <p>City Weather Dashboard</p>
+  <main id="main-content" class="container dashboard-main">
+    <!-- City Search Section (Static Preview) -->
+    <section class="search-section" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="section-heading">Search Weather</h2>
+      <form id="city-search-form" class="city-search-form" action="#" method="get">
+        <label for="city-input" class="search-label">Search city</label>
+        <div class="search-controls">
+          <input
+            type="text"
+            id="city-input"
+            name="city"
+            class="search-input"
+            placeholder="Enter a city name"
+            aria-describedby="search-status"
+          />
+          <button
+            type="submit"
+            id="search-button"
+            class="search-button"
+            disabled
+            aria-describedby="search-status"
+          >
+            Search
+          </button>
+        </div>
+        <p id="search-status" class="search-note">
+          Static preview: live city search is not yet available.
+        </p>
+      </form>
+    </section>
+
+    <!-- Current-Weather Section (Sample Data) -->
+    <section class="current-weather" aria-labelledby="current-weather-heading">
+      <div class="current-weather-top">
+        <h2 id="current-weather-heading" class="section-heading">Current Weather</h2>
+        <p class="sample-indicator">Sample weather data</p>
+      </div>
+
+      <article class="current-weather-card">
+        <div class="current-weather-header">
+          <div class="location-info">
+            <h3 class="city-name">Bengaluru</h3>
+            <p class="country-name">India</p>
+          </div>
+          <div class="current-condition-summary">
+            <span class="weather-icon" aria-hidden="true">🌤️</span>
+            <p class="current-temp">26°C</p>
+            <p class="weather-condition">Partly Cloudy</p>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div class="weather-metric">
+            <span class="metric-icon" aria-hidden="true">💧</span>
+            <span class="metric-label">Humidity</span>
+            <span class="metric-value">65%</span>
+          </div>
+
+          <div class="weather-metric">
+            <span class="metric-icon" aria-hidden="true">💨</span>
+            <span class="metric-label">Wind Speed</span>
+            <span class="metric-value">12 km/h</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Seven-Day Forecast Section (Sample Data) -->
+    <section class="forecast-section" aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading" class="section-heading">7-Day Forecast</h2>
+
+      <div class="forecast-list">
+        <article class="forecast-card">
+          <h3 class="forecast-day">Monday</h3>
+          <span class="forecast-icon" aria-hidden="true">☀️</span>
+          <p class="forecast-condition">Sunny</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 28°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 18°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Tuesday</h3>
+          <span class="forecast-icon" aria-hidden="true">🌤️</span>
+          <p class="forecast-condition">Partly Cloudy</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 27°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 17°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Wednesday</h3>
+          <span class="forecast-icon" aria-hidden="true">☁️</span>
+          <p class="forecast-condition">Cloudy</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 25°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 17°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Thursday</h3>
+          <span class="forecast-icon" aria-hidden="true">🌧️</span>
+          <p class="forecast-condition">Rainy</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 23°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 16°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Friday</h3>
+          <span class="forecast-icon" aria-hidden="true">🌦️</span>
+          <p class="forecast-condition">Light Rain</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 24°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 16°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Saturday</h3>
+          <span class="forecast-icon" aria-hidden="true">🌤️</span>
+          <p class="forecast-condition">Partly Cloudy</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 27°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 18°C</p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h3 class="forecast-day">Sunday</h3>
+          <span class="forecast-icon" aria-hidden="true">☀️</span>
+          <p class="forecast-condition">Sunny</p>
+          <div class="forecast-temperatures">
+            <p class="temp-max"><span class="temp-label">Max:</span> 28°C</p>
+            <p class="temp-min"><span class="temp-label">Min:</span> 19°C</p>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>WeatherNow &middot; Chinmaya Handi</p>
+    <div class="container site-footer-inner">
+      <p>WeatherNow &middot; Developed by Chinmaya Handi</p>
+      <p class="footer-note">Currently displaying sample weather data.</p>
     </div>
   </footer>
 </body>

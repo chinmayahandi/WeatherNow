@@ -66,14 +66,15 @@ Initialize a lightweight, maintainable, and accessible static weather dashboard 
 
 ## 4. Planned Week 1 Development Phases
 
-- **Phase 1 — Project Initialization and UI Design Planning (Current):**
+- **Phase 1 — Project Initialization and UI Design Planning (Completed):**
   - Initialize folder structure and Git repository.
   - Create UI wireframe (`docs/wireframe.svg`) and Week 1 plan (`docs/week-1-plan.md`).
   - Define CSS design tokens, reset, typography, focus styles, and `.container` in `style.css`.
   - Create minimal accessible skeleton in `index.html` and Week 2 placeholder in `script.js`.
-- **Phase 2 — Complete Semantic HTML Dashboard Development:**
+- **Phase 2 — Complete Semantic HTML Dashboard Development (Completed):**
   - Implement semantic HTML markup for header, static search form, sample current-weather card, 7-day forecast cards, and footer in `index.html`.
-- **Phase 3 — CSS3 & Flexbox Layout Styling and Responsive Polish:**
+  - Add minimal structural CSS in `style.css` while reserving full visual styling for Phase 3.
+- **Phase 3 — CSS3 & Flexbox Layout Styling and Responsive Polish (Next):**
   - Style all dashboard sections in `style.css` using the Phase 1 design tokens and Flexbox, verify contrast and keyboard navigation, and capture verification screenshots.
 
 ## 5. Acceptance Criteria
